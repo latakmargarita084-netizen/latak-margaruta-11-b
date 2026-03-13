@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Star Cinema</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background:#f4f4f4;
+  margin:0;
+  text-align:center;
+}
+header{
+  background:#222;
+  color:white;
+  padding:20px;
+}
+nav{
+  margin-top:15px;
+}
+nav button{
+  background:#4CAF50;
+  color:white;
+  padding:12px 18px;
+  margin:5px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+}
+nav button:hover{
+  background:#2e7d32;
+}
+section{
+  padding:40px;
+  display:none;
+}
+.movie{
+  background:white;
+  padding:15px;
+  margin:15px auto;
+  width:300px;
+  border-radius:10px;
+  box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+.movie img{
+  width:100%;
+  border-radius:10px;
+  margin-bottom:10px;
+}
+.hall{
+  font-size:30px;
+  margin:20px;
+}
+input, select{
+  padding:8px;
+  width:200px;
+}
+button.action{
+  background:#4CAF50;
+  color:white;
+  padding:10px 20px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+}
+button.action:hover{
+  background:#2e7d32;
+}
+</style>
+
+<script>
+function showPage(pageId){
+  const pages = document.querySelectorAll('section');
+  pages.forEach(p => p.style.display='none');
+  document.getElementById(pageId).style.display='block';
+}
+window.onload = () => showPage('sessions');
+</script>
+</head>
+
+<body>
+
+<header>
+<h1>Кінотеатр Star Cinema</h1>
+<nav>
+<button onclick="showPage('sessions')">Сеанси</button>
+<button onclick="showPage('halls')">Схема залів</button>
+<button onclick="showPage('booking')">Бронювання</button>
+<button onclick="showPage('about')">Про нас</button>
+</nav>
+</header>
+
+<!-- Сеанси -->
+<section id="sessions">
+<h2>Вибір сеансів</h2>
+
+<div class="movie">
+<img src="https://upload.wikimedia.org/wikipedia/en/8/87/StarWarsMoviePoster1977.jpg">
+<h3>Star Wars</h3>
+<p>Жанр: фантастика</p>
+<p>Час: 12:00 | 15:30 | 19:00</p>
+<button class="action" onclick="showPage('booking')">Забронювати</button>
+</div>
+
+<div class="movie">
+<img src="https://upload.wikimedia.org/wikipedia/en/d/d6/Avatar_%282009_film%29_poster.jpg">
+<h3>Avatar</h3>
+<p>Жанр: фантастика</p>
+<p>Час: 11:00 | 14:30 | 18:00</p>
+<button class="action" onclick="showPage('booking')">Забронювати</button>
+</div>
+
+<div class="movie">
+<img src="https://kino.24tv.ua/resources/photos/news/202112/1820618.jpg?v=1661257962000">
+<h3>Spider‑Man</h3>
+<p>Жанр: бойовик / пригоди</p>
+<p>Час: 13:00 | 16:30 | 20:00</p>
+<button class="action" onclick="showPage('booking')">Забронювати</button>
+</div>
+
+</section>
+
+<!-- Схема залів -->
+<section id="halls">
+<h2>Схема залів</h2>
+
+<h3>Зал №1</h3>
+<div class="hall">
+🪑🪑🪑🪑🪑🪑🪑🪑<br>
+🪑🪑🪑🪑🪑🪑🪑🪑<br>
+🪑🪑🪑🪑🪑🪑🪑🪑
+</div>
+
+<h3>Зал №2</h3>
+<div class="hall">
+🪑🪑🪑🪑🪑🪑<br>
+🪑🪑🪑🪑🪑🪑<br>
+🪑🪑🪑🪑🪑🪑
+</div>
+
+</section>
+
+<!-- Бронювання -->
+<section id="booking">
+<h2>Онлайн бронювання</h2>
+
+<form>
+<label>Ім'я</label><br><br>
+<input type="text"><br><br>
+
+<label>Фільм</label><br><br>
+<select>
+<option>Star Wars</option>
+<option>Avatar</option>
+<option>Spider-Man</option>
+</select><br><br>
+
+<label>Час сеансу</label><br><br>
+<select>
+<option>12:00</option>
+<option>15:30</option>
+<option>19:00</option>
+</select><br><br>
+
+<button class="action">Забронювати</button>
+</form>
+</section>
+
+<!-- Про нас -->
+<section id="about">
+<h2>Про нас</h2>
+<p>Ласкаво просимо до Star Cinema – сучасного кінотеатру з комфортними залами, великим вибором фільмів та зручною системою онлайн-бронювання.</p>
+
+<div class="movie">
+<p>Наш кінотеатр був заснований у 2010 році та з тих пір став улюбленим місцем для кіноманів. Ми пропонуємо найновіші блокбастери, класичні фільми та спеціальні кінопокази для дітей та дорослих.</p>
+</div>
+
+<div class="movie">
+<h3>Наші переваги:</h3>
+<ul style="text-align:left; max-width:1000px; margin:0 auto 20px;">
+<li>Комфортні сучасні зали з великими кріслами та відмінною акустикою</li>
+<li>Великий вибір фільмів – від блокбастерів до арт-хаус</li>
+<li>Система онлайн-бронювання та мобільний додаток для зручності</li>
+<li>Спеціальні заходи: прем'єри, фестивалі та дитячі покази</li>
+<li>Попкорн, напої та закуски прямо в залі</li>
+<li>Дружній персонал і безпечне середовище для відвідувачів</li>
+</ul>
+</div>
+
+<div class="movie">
+<p>Ми прагнемо зробити перегляд кіно максимально приємним та доступним для кожного. Star Cinema – це місце, де кіно оживає, а кожен сеанс залишає незабутні враження!</p>
+</div>
+</section>
+
+</body>
+</html>
